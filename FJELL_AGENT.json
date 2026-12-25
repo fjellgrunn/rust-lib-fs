@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-lib-fs",
+  "title": "Filesystem",
+  "role": "lib-fs",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-lib-fs",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.",
+    "skip": "A transient computation with no reopen requirement can use the in-memory store.",
+    "boundary": "Test on the filesystem and process model you intend to use. Cross-process locking, crash recovery and network mounts require separate evidence."
+  },
+  "integration": {
+    "surface": [
+      "FileStore",
+      "save_snapshot"
+    ],
+    "approach": "Construct stores over a temporary directory. Import Store for create and conditional changes. Reopen between attempts and exercise independent creators before drawing conclusions about file collisions.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Create two entries numbered 0 under different owners in a fresh temporary directory. Reopen the store and verify both contents.",
+    "accept": "The two locations remain distinct after reopen and A's original value is readable.",
+    "reject": "Race two creates for the same address with different amounts. Require a single winner and an unchanged winner on a subsequent duplicate.",
+    "report": "Report a directory-relative layout, the two results and the read after reopening. Discard only the test directory."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-lib-fs",
+    "revision": "4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "3ecf2b0f9c443cd690d697c33b3bba0a5071b0e791baac4138a7ee2a6e4f07c0",
+    "url": "https://github.com/fjellgrunn/rust-lib-fs/blob/4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-store-codec",
+    "rust-lib",
+    "rust-bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
