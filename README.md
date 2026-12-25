@@ -1,4 +1,10 @@
+[![Fjell File System · Rust. Store Items in files.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-lib-fs.jpg)](https://getfjell.com/lib-fs.html?language=rust)
+
+[Field guide](https://getfjell.com/lib-fs.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-fs) · [Connections](https://getfjell.com/architecture.html?language=rust#part-lib-fs) · [Playbook](https://github.com/fjellgrunn/rust-lib-fs/blob/4c1dc8e8f7fbb4944d07d4904f067c4853ce59cd/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-fs for Rust
+
+> Persist Items as files. Create entry `0` twice under one parent, then under another. Only the second write under the first parent should fail.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
